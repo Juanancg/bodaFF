@@ -54,9 +54,10 @@ function doPost(e) {
     var fecha = data.fechaRegistro || new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" });
     var nombre = data.nombre || "";
     var asistencia = data.asistencia || "Si";
-    var tieneAcompanante = data.tieneAcompanante || "No";
-    var nombreAcompanante = data.nombreAcompanante || "";
-    var necesitaAutobus = data.necesitaAutobus || "Si";
+    var noAsiste = asistencia === "No";
+    var tieneAcompanante = noAsiste ? "N/A" : (data.tieneAcompanante || "No");
+    var nombreAcompanante = noAsiste ? "N/A" : (data.nombreAcompanante || "");
+    var necesitaAutobus = noAsiste ? "N/A" : (data.necesitaAutobus || "Si");
     var informacion = data.informacion || "";
     
     // Añadir fila a la hoja

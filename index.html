@@ -726,42 +726,45 @@
                         </div>
                     </div>
 
-                    <!-- Checkbox Acompañante -->
-                    <div class="pt-1">
-                        <label class="inline-flex items-center cursor-pointer select-none">
-                            <input type="checkbox" id="tiene-acompanante" name="tieneAcompanante" class="w-5 h-5 rounded border-gray-300 text-sage-green focus:ring-sage-green">
-                            <span class="ml-3 text-sm text-charcoal font-medium">¿Vienes con acompañante?</span>
-                        </label>
-                    </div>
-
-                    <!-- Campo Nombre Acompañante -->
-                    <div id="campo-acompanante" class="hidden transition-all duration-300">
-                        <label for="nombre-acompanante" class="block text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">
-                            Nombre y Apellidos del Acompañante
-                        </label>
-                        <input type="text" id="nombre-acompanante" name="nombreAcompanante" 
-                               placeholder="Introduce el nombre y apellidos de tu acompañante" 
-                               class="w-full px-4 py-3 bg-sand-light rounded-lg border border-gray-300 text-charcoal text-base placeholder-gray-400 transition duration-200">
-                    </div>
-
-                    <!-- PREGUNTA AUTOBÚS DEL DÍA DE LA BODA -->
-                    <div class="pt-2 border-t border-gray-100">
-                        <label class="block text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">
-                            ¿Necesitas plaza en el autobús de la boda?
-                        </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <label class="flex items-center p-3.5 bg-sand-light rounded-lg border border-gray-300 cursor-pointer hover:border-sage-green transition-colors">
-                                <input type="radio" name="necesitaAutobus" value="Si" checked class="text-sage-green focus:ring-sage-green h-4 w-4">
-                                <span class="ml-3 text-sm text-charcoal font-medium">Sí, necesitaré autobús 🚌</span>
-                            </label>
-                            <label class="flex items-center p-3.5 bg-sand-light rounded-lg border border-gray-300 cursor-pointer hover:border-sage-green transition-colors">
-                                <input type="radio" name="necesitaAutobus" value="No" class="text-sage-green focus:ring-sage-green h-4 w-4">
-                                <span class="ml-3 text-sm text-charcoal font-medium">No, iré en coche propio / taxi</span>
+                    <!-- Campos condicionales (solo aplican si asiste) -->
+                    <div id="campos-asistencia" class="space-y-6 transition-all duration-300 rounded-xl">
+                        <!-- Checkbox Acompañante -->
+                        <div class="pt-1">
+                            <label class="inline-flex items-center cursor-pointer select-none">
+                                <input type="checkbox" id="tiene-acompanante" name="tieneAcompanante" class="w-5 h-5 rounded border-gray-300 text-sage-green focus:ring-sage-green">
+                                <span class="ml-3 text-sm text-charcoal font-medium">¿Vienes con acompañante?</span>
                             </label>
                         </div>
-                        <p class="text-[11px] text-gray-500 mt-2 italic">
-                            * Ruta del autobús: Balneario de Puente Viesgo ➔ Colegiata ➔ Finca de San Juan ➔ Regreso al Hotel.
-                        </p>
+
+                        <!-- Campo Nombre Acompañante -->
+                        <div id="campo-acompanante" class="hidden transition-all duration-300">
+                            <label for="nombre-acompanante" class="block text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">
+                                Nombre y Apellidos del Acompañante
+                            </label>
+                            <input type="text" id="nombre-acompanante" name="nombreAcompanante" 
+                                   placeholder="Introduce el nombre y apellidos de tu acompañante" 
+                                   class="w-full px-4 py-3 bg-sand-light rounded-lg border border-gray-300 text-charcoal text-base placeholder-gray-400 transition duration-200">
+                        </div>
+
+                        <!-- PREGUNTA AUTOBÚS DEL DÍA DE LA BODA -->
+                        <div class="pt-2 border-t border-gray-100">
+                            <label class="block text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">
+                                ¿Necesitas plaza en el autobús de la boda?
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="flex items-center p-3.5 bg-sand-light rounded-lg border border-gray-300 cursor-pointer hover:border-sage-green transition-colors">
+                                    <input type="radio" name="necesitaAutobus" value="Si" checked class="text-sage-green focus:ring-sage-green h-4 w-4">
+                                    <span class="ml-3 text-sm text-charcoal font-medium">Sí, necesitaré autobús 🚌</span>
+                                </label>
+                                <label class="flex items-center p-3.5 bg-sand-light rounded-lg border border-gray-300 cursor-pointer hover:border-sage-green transition-colors">
+                                    <input type="radio" name="necesitaAutobus" value="No" class="text-sage-green focus:ring-sage-green h-4 w-4">
+                                    <span class="ml-3 text-sm text-charcoal font-medium">No, iré en coche propio / taxi</span>
+                                </label>
+                            </div>
+                            <p class="text-[11px] text-gray-500 mt-2 italic">
+                                * Ruta del autobús: Balneario de Puente Viesgo ➔ Colegiata ➔ Finca de San Juan ➔ Regreso al Hotel.
+                            </p>
+                        </div>
                     </div>
 
                     <!-- Información Adicional / Intolerancias -->
@@ -1154,9 +1157,75 @@
         // ==========================================
         // 5. Formulario Confirmación de Asistencia (RSVP)
         // ==========================================
+        const asistenciaRadios = document.querySelectorAll('input[name="asistencia"]');
+        const camposAsistencia = document.getElementById('campos-asistencia');
+        const autobusRadios = document.querySelectorAll('input[name="necesitaAutobus"]');
         const tieneAcompananteCheck = document.getElementById('tiene-acompanante');
         const campoAcompanante = document.getElementById('campo-acompanante');
         const inputNombreAcompanante = document.getElementById('nombre-acompanante');
+        const infoAdicionalInput = document.getElementById('informacion-adicional');
+        const defaultInfoPlaceholder = infoAdicionalInput ? infoAdicionalInput.placeholder : '';
+
+        const rsvpForm = document.getElementById('rsvp-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const formFeedback = document.getElementById('form-feedback');
+
+        function getAsistenciaValue() {
+            const checked = document.querySelector('input[name="asistencia"]:checked');
+            return checked ? checked.value : 'Si';
+        }
+
+        function updateAttendanceFields() {
+            const noAsiste = getAsistenciaValue() === 'No';
+
+            if (camposAsistencia) {
+                if (noAsiste) {
+                    camposAsistencia.classList.add('opacity-40', 'grayscale', 'pointer-events-none', 'select-none');
+                    camposAsistencia.setAttribute('aria-disabled', 'true');
+                } else {
+                    camposAsistencia.classList.remove('opacity-40', 'grayscale', 'pointer-events-none', 'select-none');
+                    camposAsistencia.removeAttribute('aria-disabled');
+                }
+            }
+
+            if (tieneAcompananteCheck) {
+                tieneAcompananteCheck.disabled = noAsiste;
+                if (noAsiste) {
+                    tieneAcompananteCheck.checked = false;
+                }
+            }
+
+            if (inputNombreAcompanante) {
+                inputNombreAcompanante.disabled = noAsiste;
+                if (noAsiste) {
+                    inputNombreAcompanante.value = "";
+                }
+            }
+
+            if (campoAcompanante && noAsiste) {
+                campoAcompanante.classList.add('hidden');
+            }
+
+            autobusRadios.forEach(radio => {
+                radio.disabled = noAsiste;
+            });
+
+            if (infoAdicionalInput) {
+                infoAdicionalInput.placeholder = noAsiste
+                    ? "Si quieres dejarnos un mensaje o comentario para Fabiana y Fernando, puedes escribirlo aquí..."
+                    : defaultInfoPlaceholder;
+            }
+
+            if (btnText && (!submitBtn || !submitBtn.disabled)) {
+                btnText.textContent = noAsiste ? "Enviar Respuesta" : "Confirmar Asistencia";
+            }
+        }
+
+        asistenciaRadios.forEach(radio => {
+            radio.addEventListener('change', updateAttendanceFields);
+        });
 
         if (tieneAcompananteCheck) {
             tieneAcompananteCheck.addEventListener('change', (e) => {
@@ -1170,23 +1239,20 @@
             });
         }
 
-        const rsvpForm = document.getElementById('rsvp-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const btnText = document.getElementById('btn-text');
-        const loadingSpinner = document.getElementById('loading-spinner');
-        const formFeedback = document.getElementById('form-feedback');
-
         if (rsvpForm) {
             rsvpForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
 
                 const formData = new FormData(rsvpForm);
+                const asistenciaValue = getAsistenciaValue();
+                const noAsiste = asistenciaValue === 'No';
+
                 const payload = {
                     nombre: formData.get('nombre') ? formData.get('nombre').trim() : '',
-                    asistencia: formData.get('asistencia') || 'Si',
-                    tieneAcompanante: tieneAcompananteCheck.checked ? 'Sí' : 'No',
-                    nombreAcompanante: formData.get('nombreAcompanante') ? formData.get('nombreAcompanante').trim() : '',
-                    necesitaAutobus: formData.get('necesitaAutobus') || 'Si',
+                    asistencia: asistenciaValue,
+                    tieneAcompanante: noAsiste ? 'N/A' : (tieneAcompananteCheck.checked ? 'Sí' : 'No'),
+                    nombreAcompanante: noAsiste ? 'N/A' : (formData.get('nombreAcompanante') ? formData.get('nombreAcompanante').trim() : ''),
+                    necesitaAutobus: noAsiste ? 'N/A' : (formData.get('necesitaAutobus') || 'Si'),
                     informacion: formData.get('informacion') ? formData.get('informacion').trim() : '',
                     fechaRegistro: new Date().toLocaleString('es-ES')
                 };
@@ -1210,10 +1276,17 @@
                     }
 
                     formFeedback.className = "rounded-lg p-4 text-center text-sm font-medium bg-green-50 border border-green-200 text-green-800";
-                    formFeedback.innerHTML = `
-                        <p class="font-semibold text-base mb-1">¡Muchísimas gracias, ${payload.nombre}! 💖</p>
-                        <p>Hemos registrado tu confirmación de asistencia correctamente. ¡Fabiana y Fernando tienen muchísimas ganas de celebrarlo juntos!</p>
-                    `;
+                    if (noAsiste) {
+                        formFeedback.innerHTML = `
+                            <p class="font-semibold text-base mb-1">Gracias por avisarnos, ${payload.nombre} 💛</p>
+                            <p>Hemos registrado tu respuesta correctamente. ¡Sentimos mucho que no puedas acompañarnos y te mandamos un abrazo enorme!</p>
+                        `;
+                    } else {
+                        formFeedback.innerHTML = `
+                            <p class="font-semibold text-base mb-1">¡Muchísimas gracias, ${payload.nombre}! 💖</p>
+                            <p>Hemos registrado tu confirmación de asistencia correctamente. ¡Fabiana y Fernando tienen muchísimas ganas de celebrarlo juntos!</p>
+                        `;
+                    }
                     formFeedback.classList.remove('hidden');
                     rsvpForm.reset();
                     if (campoAcompanante) campoAcompanante.classList.add('hidden');
@@ -1222,14 +1295,14 @@
                     console.error("Error al enviar formulario:", error);
                     formFeedback.className = "rounded-lg p-4 text-center text-sm font-medium bg-red-50 border border-red-200 text-red-800";
                     formFeedback.innerHTML = `
-                        <p class="font-semibold mb-1">Ha ocurrido un problema al enviar tu confirmación.</p>
+                        <p class="font-semibold mb-1">Ha ocurrido un problema al enviar tu respuesta.</p>
                         <p>Por favor, revisa tu conexión o avísanos directamente por teléfono/WhatsApp.</p>
                     `;
                     formFeedback.classList.remove('hidden');
                 } finally {
                     submitBtn.disabled = false;
-                    btnText.textContent = "Confirmar Asistencia";
                     loadingSpinner.classList.add('hidden');
+                    updateAttendanceFields();
                 }
             });
         }
