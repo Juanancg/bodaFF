@@ -57,7 +57,7 @@ function doPost(e) {
     var noAsiste = asistencia === "No";
     var tieneAcompanante = noAsiste ? "N/A" : (data.tieneAcompanante || "No");
     var nombreAcompanante = noAsiste ? "N/A" : (data.nombreAcompanante || "");
-    var necesitaAutobus = noAsiste ? "N/A" : (data.necesitaAutobus || "Si");
+    var necesitaAutobus = noAsiste ? "N/A" : (data.necesitaAutobus || "No");
     var informacion = data.informacion || "";
     
     // Añadir fila a la hoja

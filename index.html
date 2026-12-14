@@ -753,11 +753,11 @@
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <label class="flex items-center p-3.5 bg-sand-light rounded-lg border border-gray-300 cursor-pointer hover:border-sage-green transition-colors">
-                                    <input type="radio" name="necesitaAutobus" value="Si" checked class="text-sage-green focus:ring-sage-green h-4 w-4">
+                                    <input type="radio" name="necesitaAutobus" value="Si" class="text-sage-green focus:ring-sage-green h-4 w-4">
                                     <span class="ml-3 text-sm text-charcoal font-medium">Sí, necesitaré autobús 🚌</span>
                                 </label>
                                 <label class="flex items-center p-3.5 bg-sand-light rounded-lg border border-gray-300 cursor-pointer hover:border-sage-green transition-colors">
-                                    <input type="radio" name="necesitaAutobus" value="No" class="text-sage-green focus:ring-sage-green h-4 w-4">
+                                    <input type="radio" name="necesitaAutobus" value="No" checked class="text-sage-green focus:ring-sage-green h-4 w-4">
                                     <span class="ml-3 text-sm text-charcoal font-medium">No, iré en coche propio / taxi</span>
                                 </label>
                             </div>
@@ -1252,7 +1252,7 @@
                     asistencia: asistenciaValue,
                     tieneAcompanante: noAsiste ? 'N/A' : (tieneAcompananteCheck.checked ? 'Sí' : 'No'),
                     nombreAcompanante: noAsiste ? 'N/A' : (formData.get('nombreAcompanante') ? formData.get('nombreAcompanante').trim() : ''),
-                    necesitaAutobus: noAsiste ? 'N/A' : (formData.get('necesitaAutobus') || 'Si'),
+                    necesitaAutobus: noAsiste ? 'N/A' : (formData.get('necesitaAutobus') || 'No'),
                     informacion: formData.get('informacion') ? formData.get('informacion').trim() : '',
                     fechaRegistro: new Date().toLocaleString('es-ES')
                 };
